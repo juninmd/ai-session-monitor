@@ -106,6 +106,14 @@ fn a_ledger_over_the_byte_limit_is_trimmed_oldest_first_before_writing() {
 }
 
 #[test]
+fn a_limit_below_the_empty_ledger_gives_up_instead_of_looping_forever() {
+    let mut ledger = Ledger::default();
+    let window_one = window("w", Some(10.0), Some(NOW + 9_999));
+    ledger.record(HarnessId::Claude, &[window_one], NOW);
+    assert!(disk::encode(&mut ledger, 0).is_none());
+}
+
+#[test]
 fn clearing_forgets_memory_and_files_and_a_missing_file_is_fine() {
     let dir = TempDir::new().expect("temp dir");
     let store = store(&dir);
