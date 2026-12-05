@@ -43,6 +43,11 @@ pub(super) fn encode(ledger: &mut Ledger, max_bytes: usize) -> Option<Vec<u8>> {
         if bytes.len() <= max_bytes {
             return Some(bytes);
         }
-        ledger.cap_points(ledger.point_count() * 9 / 10);
+        let points = ledger.point_count();
+        if points == 0 {
+            // An empty ledger still over the limit cannot shrink: give up instead of spinning.
+            return None;
+        }
+        ledger.cap_points(points * 9 / 10);
     }
 }
