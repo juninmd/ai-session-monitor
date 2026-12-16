@@ -121,15 +121,15 @@
   gap: 0.4rem;
 }
 
+/* A heading reads as a sentence in every language: no capitals spaced apart, which only Latin
+   scripts have anyway. Weight and colour carry the level. */
 .nx-section-head {
   display: flex;
   align-items: center;
   gap: 0.4rem;
   color: var(--ink-2);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .nx-count {
@@ -138,7 +138,6 @@
   background: var(--raise-2);
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
 }
 
 .nx-tag {
