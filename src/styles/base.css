@@ -64,6 +64,10 @@ strong {
   font-weight: 600;
 }
 
+::selection {
+  background: color-mix(in oklab, var(--accent) 32%, transparent);
+}
+
 button,
 input,
 select {

@@ -125,6 +125,9 @@ html[data-host="browser"] .flyout {
   overflow: auto;
   padding: 0.25rem 0.75rem 0.75rem;
   scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+  /* The end of the list does not scroll the page behind the flyout in a browser. */
+  overscroll-behavior: contain;
   /* The colour behind a gauge, so the tick's halo matches the surface it sits on. */
   --ring-bg: var(--solid);
 }
