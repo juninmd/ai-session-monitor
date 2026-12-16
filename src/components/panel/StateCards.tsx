@@ -91,16 +91,16 @@ export function PanelSkeleton() {
   return (
     <div className="skeleton" aria-busy="true">
       <span className="vh">{t('loading.label')}</span>
-      <span className="sk" style={{ inlineSize: '9rem', blockSize: '1.4rem' }} />
+      <span className="sk sk-title" />
       <section className="card hero" aria-hidden="true">
-        <span className="sk" style={{ inlineSize: '7rem', blockSize: '.9rem' }} />
-        <span className="sk" style={{ inlineSize: '11rem', blockSize: '2.6rem' }} />
-        <span className="sk" style={{ inlineSize: '100%', blockSize: '.625rem' }} />
-        <span className="sk" style={{ inlineSize: '8rem', blockSize: '.9rem' }} />
+        <span className="sk sk-line sk-w7" />
+        <span className="sk sk-figure" />
+        <span className="sk sk-bar" />
+        <span className="sk sk-line sk-w8" />
       </section>
       <section className="flat" aria-hidden="true">
-        <span className="sk" style={{ inlineSize: '6rem', blockSize: '.9rem' }} />
-        <span className="sk" style={{ inlineSize: '100%', blockSize: '.625rem' }} />
+        <span className="sk sk-line sk-w6" />
+        <span className="sk sk-bar" />
       </section>
     </div>
   );
