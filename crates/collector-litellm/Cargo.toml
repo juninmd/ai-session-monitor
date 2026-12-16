@@ -20,9 +20,9 @@ tempfile.workspace = true
 tokio = { workspace = true, features = ["net", "test-util"] }
 # Throwaway CA and TLS server for the CustomCa/Insecure end-to-end tests: certificates are generated
 # per run, no key material is committed. Same versions as usage-support's dev-dependencies.
-rcgen = { version = "0.14.10", default-features = false, features = ["aws_lc_rs", "pem"] }
+rcgen = { version = "0.14.12", default-features = false, features = ["aws_lc_rs", "pem"] }
 tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs", "tls12"] }
-rustls = { version = "0.23.46", default-features = false, features = ["std", "aws_lc_rs", "tls12"] }
+rustls = { version = "0.23.49", default-features = false, features = ["std", "aws_lc_rs", "tls12"] }
 
 [lints]
 workspace = true

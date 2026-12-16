@@ -19,14 +19,7 @@ export interface LitellmDraft {
 
 /** `key` is the secret input, `form` an error that belongs to no single field. */
 export type DraftField =
-  | 'baseUrl'
-  | 'key'
-  | 'entityId'
-  | 'authHeader'
-  | 'pemPath'
-  | 'host'
-  | 'confirm'
-  | 'form';
+  'baseUrl' | 'key' | 'entityId' | 'authHeader' | 'pemPath' | 'host' | 'confirm' | 'form';
 export type DraftErrors = Partial<Record<DraftField, string>>;
 
 /** Top to bottom, so the first invalid field is the one that gets focus. */
