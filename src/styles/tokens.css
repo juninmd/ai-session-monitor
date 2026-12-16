@@ -71,6 +71,8 @@
      light scrim disappears over a dark list. */
   --scrim: light-dark(rgb(15 18 24 / 0.3), rgb(0 0 0 / 0.5));
   --scrim-strong: light-dark(rgb(15 18 24 / 0.45), rgb(0 0 0 / 0.6));
+  /* The glint that crosses a reset badge. */
+  --shine: rgb(255 255 255 / 0.55);
   /* A tooltip floats over the cards, so it is nearly opaque whatever the skin's glass. */
   --popover: color-mix(in srgb, var(--raise-0) 97%, transparent);
 }
