@@ -84,10 +84,11 @@ html[data-host="browser"] .flyout {
   }
 }
 
+/* A finger needs 44 px (WCAG 2.5.5); a mouse keeps the compact 32 px header. */
 @media (pointer: coarse) {
   .icon-btn {
-    inline-size: 2.5rem;
-    block-size: 2.5rem;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
   }
 }
 
