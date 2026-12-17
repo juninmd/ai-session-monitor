@@ -3,9 +3,7 @@ import type { HarnessHistory, HarnessId } from '../../lib/contract';
 import { useBackend } from '../context/backendContext';
 
 export type HistoryState =
-  | { status: 'loading' }
-  | { status: 'failed' }
-  | { status: 'ready'; history: HarnessHistory };
+  { status: 'loading' } | { status: 'failed' } | { status: 'ready'; history: HarnessHistory };
 
 /**
  * Loads the stored epochs while the section is open. `refreshKey` (the view's read time) reloads

@@ -14,7 +14,7 @@ serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true
 # Host extraction for the settings validator; already in the tree through reqwest (MIT OR Apache-2.0).
-url = "2.5.8"
+url = "2.5.9"
 # The local UTC offset for quiet hours: a safe API over the OS zone data, already in the tree.
 time = { version = "0.3.55", default-features = false, features = ["local-offset"] }
 

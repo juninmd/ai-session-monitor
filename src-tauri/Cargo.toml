@@ -11,17 +11,17 @@ publish.workspace = true
 name = "ai_session_monitor_lib"
 
 [build-dependencies]
-tauri-build = { version = "2.7.1", features = [] }
+tauri-build = { version = "2.8.1", features = [] }
 serde_json.workspace = true
 
 [dependencies]
-tauri = { version = "2.12.1", features = ["tray-icon", "image-png"] }
-tauri-plugin-single-instance = "2.5.2"
-tauri-plugin-notification = "2.5.1"
+tauri = { version = "2.13.1", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2.5.5"
+tauri-plugin-notification = "2.8.1"
 # Per-user Run key only; tauri-plugin-autostart would use the machine-wide key when elevated.
-auto-launch = "0.6.0"
+auto-launch = "0.6.1"
 # keyring 4 split into a store-agnostic core and one crate per store; no regex search feature.
-keyring-core = "1.0.0"
+keyring-core = "1.1.0"
 serde_json.workspace = true
 thiserror.workspace = true
 tokio.workspace = true
@@ -50,7 +50,7 @@ collector-minimax = { workspace = true, optional = true }
 windows-native-keyring-store = { version = "1.1.0", default-features = false }
 # Reads the Run value apart from Task Manager's verdict, which auto-launch folds into is_enabled.
 # auto-launch already depends on this release, so the lockfile gains no package.
-windows-registry = "0.100.0"
+windows-registry = "0.101.0"
 
 [features]
 # The real collectors. Turn off (--no-default-features) to build the shell without them.
