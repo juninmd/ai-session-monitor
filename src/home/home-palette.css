@@ -16,7 +16,7 @@
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgb(0 0 0 / 0.35);
+  background: var(--scrim);
   cursor: default;
 }
 
@@ -113,8 +113,6 @@
 .nx-cmd-group {
   grid-column: 2;
   grid-row: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .nx-palette-foot {
