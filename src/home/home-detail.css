@@ -18,15 +18,11 @@
   color: var(--ink-3);
   font-size: var(--fs-xs);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .nx-sheet-note {
   color: var(--ink-3);
   font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
 }
 
 .nx-chip {

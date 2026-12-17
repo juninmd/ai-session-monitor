@@ -6,7 +6,7 @@
     transform-origin: left center;
   }
 
-  .nx-tile,
+  /* The tiles' own entrance, by grid position, lives in home-motion.css. */
   .nx-q {
     animation: nx-rise 0.28s ease-out backwards;
   }
@@ -21,19 +21,6 @@
     animation-delay: 160ms;
   }
 
-  .nx-tile:nth-child(2) {
-    animation-delay: 40ms;
-  }
-  .nx-tile:nth-child(3) {
-    animation-delay: 80ms;
-  }
-  .nx-tile:nth-child(4) {
-    animation-delay: 120ms;
-  }
-  .nx-tile:nth-child(n + 5) {
-    animation-delay: 160ms;
-  }
-
   .nx-tile,
   .nx-cmd,
   .nx-pick-item,
@@ -43,11 +30,6 @@
       border-color 0.15s,
       translate 0.15s,
       box-shadow 0.15s;
-  }
-
-  .nx-tile:hover {
-    translate: 0 -1px;
-    box-shadow: 0 3px 10px light-dark(rgb(16 24 40 / 0.12), rgb(0 0 0 / 0.35));
   }
 
   button:active:not(:disabled) {

@@ -1,0 +1,135 @@
+/* The detail panel's shell, split from home-triage.css (300-line rule); imported right after
+   it, so the cascade is unchanged. */
+
+.nx-panel {
+  display: grid;
+  gap: 0.6rem;
+  padding-block-start: 0.7rem;
+  border-block-start: 1px solid var(--line-2);
+}
+
+.nx-panel-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.nx-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nx-detail-head > .nx-panel-title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/* Compact density: less padding and gap, the same facts. */
+[data-density="compact"] .nx-tiles {
+  gap: 0.25rem;
+}
+
+[data-density="compact"] .nx-tile {
+  gap: 0.15rem;
+  padding: 0.3rem 0.5rem;
+}
+
+.nx-tile-pin {
+  display: inline-grid;
+  font-size: 0.8rem;
+  flex: none;
+  color: var(--ink-2);
+}
+
+/* The ring runs around the provider's logo, so it costs the name no width. */
+.nx-logo-ring {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-inline-end: 0.1rem;
+}
+
+.nx-ring {
+  flex: none;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  transform: rotate(-90deg);
+  --ring-c: var(--accent);
+}
+
+.nx-ring[data-status="warn"] {
+  --ring-c: var(--warn-fill);
+}
+
+.nx-ring[data-status="crit"],
+.nx-ring[data-status="out"] {
+  --ring-c: var(--crit);
+}
+
+.nx-ring[data-status="none"] {
+  --ring-c: var(--ink-3);
+}
+
+.nx-ring circle {
+  fill: none;
+  stroke-width: 2.4;
+}
+
+.nx-ring-track {
+  stroke: var(--line);
+}
+
+.nx-ring-fill {
+  stroke: var(--ring-c);
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nx-ring-fill {
+    animation: nx-ring-draw 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes nx-ring-draw {
+    from {
+      stroke-dasharray: 0 100;
+    }
+  }
+}
+
+/* The last numbers of a stale view: readable, but in the quiet ink, never a status colour. */
+.nx-tile[data-old] .nx-pct,
+.nx-q[data-old] .nx-q-pct,
+.nx-q[data-old][data-limiting] .nx-q-pct {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.nx-q[data-old] .nx-bar > i,
+.nx-tile[data-old] .nx-ring-fill {
+  opacity: 0.45;
+}
+
+/* The list: one provider per line, its windows side by side so a row stays short. */
+.nx-tiles[data-view="list"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.nx-tiles[data-view="list"] .nx-tile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.9rem;
+}
+
+.nx-tiles[data-view="list"] .nx-tile > .nx-tile-head,
+.nx-tiles[data-view="list"] .nx-tile > .nx-tile-note,
+.nx-tiles[data-view="list"] .nx-tile > .nx-tile-hint,
+.nx-tiles[data-view="list"] .nx-tile > .nx-tile-age,
+.nx-tiles[data-view="list"] .nx-tile > .nx-tile-group,
+.nx-tiles[data-view="list"] .nx-tile > .nx-meta {
+  grid-column: 1 / -1;
+}

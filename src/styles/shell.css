@@ -84,10 +84,11 @@ html[data-host="browser"] .flyout {
   }
 }
 
+/* A finger needs 44 px (WCAG 2.5.5); a mouse keeps the compact 32 px header. */
 @media (pointer: coarse) {
   .icon-btn {
-    inline-size: 2.5rem;
-    block-size: 2.5rem;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
   }
 }
 
@@ -124,6 +125,9 @@ html[data-host="browser"] .flyout {
   overflow: auto;
   padding: 0.25rem 0.75rem 0.75rem;
   scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+  /* The end of the list does not scroll the page behind the flyout in a browser. */
+  overscroll-behavior: contain;
   /* The colour behind a gauge, so the tick's halo matches the surface it sits on. */
   --ring-bg: var(--solid);
 }

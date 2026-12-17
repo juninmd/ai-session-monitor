@@ -116,6 +116,14 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Changed
 
+- Type follows the Windows 11 ramp: 12 px captions, 14 px body. Section headings, pool names and
+  palette groups are sentence case instead of spaced capitals, and badges use the caption size.
+- Scrims, drawer edges and the tooltip take their colours from tokens, so the palette dims like the
+  drawer and skins retint all of them; a test keeps raw colours, `uppercase` and `!important` out of
+  the stylesheets.
+- On a touch screen every button, segment, command and chip is a 44 px target.
+- The soon and reset badges animate three times when they appear instead of forever; the critical
+  dot still pulses.
 - The flyout is a third taller (48 rem minimum, was 37), has no vertical tabs and keeps the four
   header icons only. The Horizon is now a section of each provider's detail, one bar per window.
 - The status bar auto-hides: it rests below the frame and rises on the bottom edge, with the
@@ -158,6 +166,9 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Fixed
 
+- The checked switch's thumb was white on the accent, 2.9:1 on the dark theme; it now uses the
+  button colours (4.9:1 dark, 5.7:1 light). In Arabic and Urdu the thumb no longer slides out of
+  the track.
 - The flyout opened as an empty panel at the position and size the OS picked for a new window, then
   jumped and shrank in steps: the shell now builds the window after the service exists, parks it at
   the notification corner and shows it only when the UI reports its content height, with no opaque
