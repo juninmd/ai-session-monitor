@@ -16,5 +16,5 @@
 6a321804e3a796db5d896452d07cad248a34f00e:crates/collector-cursor/tests/fixtures/tokens.json:jwt:5
 6a321804e3a796db5d896452d07cad248a34f00e:crates/collector-cursor/tests/fixtures/tokens.json:jwt:6
 87af5875f494c000b2d1fbea4ceb6cfa1375e331:crates/usage-support/src/update/fixture.json:generic-api-key:3
-# Fixture fabricado de chave pública (teste) adicionado recentemente.
+# Falsos positivos do Gitleaks no historico (16/12/2026): ver PR de CI
 508f392ca8353302595699b4f29324fe84890e43:crates/usage-support/src/update/fixture.json:generic-api-key:3
