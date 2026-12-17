@@ -182,6 +182,40 @@
   block-size: 0.9rem;
 }
 
+/* The panel skeleton's blocks, sized like the title, the hero figure, a line and a bar they stand
+   in for. */
+.sk-title {
+  inline-size: 9rem;
+  block-size: 1.4rem;
+}
+
+.sk-figure {
+  inline-size: 11rem;
+  max-inline-size: 100%;
+  block-size: 2.6rem;
+}
+
+.sk-line {
+  block-size: 0.9rem;
+}
+
+.sk-w6 {
+  inline-size: 6rem;
+}
+
+.sk-w7 {
+  inline-size: 7rem;
+}
+
+.sk-w8 {
+  inline-size: 8rem;
+}
+
+.sk-bar {
+  inline-size: 100%;
+  block-size: 0.625rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .sk {
     background: linear-gradient(90deg, var(--raise-2), var(--raise-3), var(--raise-2));

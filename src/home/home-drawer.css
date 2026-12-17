@@ -25,8 +25,7 @@
   position: absolute;
   inset: 0;
   border: 0;
-  /* Dark on both themes: a light scrim disappears over a dark list. */
-  background: light-dark(rgb(15 18 24 / 0.3), rgb(0 0 0 / 0.5));
+  background: var(--scrim);
   cursor: default;
 }
 
@@ -39,7 +38,7 @@
   inline-size: min(100%, 24rem);
   background: var(--solid);
   border-inline-start: 1px solid var(--line-2);
-  box-shadow: -14px 0 32px rgb(0 0 0 / 0.28);
+  box-shadow: -14px 0 32px var(--shadow-edge);
 }
 
 /* Settings rows read as a list, not as a column: the drawer keeps the whole frame and leaves a
@@ -117,7 +116,7 @@
   border-block-start: 1px solid var(--line-2);
   border-start-start-radius: var(--r-fly);
   border-start-end-radius: var(--r-fly);
-  box-shadow: 0 -12px 32px rgb(0 0 0 / 0.28);
+  box-shadow: 0 -12px 32px var(--shadow-edge);
 }
 
 @media (prefers-reduced-motion: no-preference) {

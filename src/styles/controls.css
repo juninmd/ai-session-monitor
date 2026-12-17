@@ -40,7 +40,7 @@
   background: var(--raise);
   box-shadow:
     0 0 0 1px var(--line),
-    0 1px 2px rgb(0 0 0 / 0.12);
+    var(--shadow-hairline);
   color: var(--ink);
   font-weight: 600;
 }
@@ -50,9 +50,13 @@
   outline-offset: 2px;
 }
 
+/* Touch: every control a finger presses gets a 44 px target (WCAG 2.5.5). */
 @media (pointer: coarse) {
-  .seg label {
-    min-block-size: 2.25rem;
+  .seg label,
+  .btn,
+  .nx-cmd,
+  .nx-chip-btn {
+    min-block-size: 2.75rem;
   }
 }
 
@@ -81,14 +85,21 @@
   translate: 0 -50%;
 }
 
+/* On: the button pair, so the thumb keeps AA contrast on its track in every theme and skin (white
+   on the dark theme's light blue was under 3:1). */
 .switch:checked {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--btn-bg);
+  background: var(--btn-bg);
 }
 
 .switch:checked::after {
-  background: #fff;
+  background: var(--btn-ink);
   translate: 1.22rem -50%;
+}
+
+/* The thumb starts at the inline start, so in Arabic and Urdu it travels to the left. */
+.switch:checked:dir(rtl)::after {
+  translate: -1.22rem -50%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
