@@ -2,7 +2,7 @@
 
 use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream};
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use usage_model::settings::LOCAL_API_PORT;
 
@@ -179,4 +179,14 @@ fn dropping_the_handle_stops_the_listener() {
     let addr = api.addr();
     drop(api);
     assert!(TcpStream::connect_timeout(&addr, Duration::from_millis(500)).is_err());
+}
+
+#[test]
+fn idle_server_does_not_poll_and_drop_wakes_it_quickly() {
+    let api = start();
+    std::thread::sleep(Duration::from_millis(250));
+    assert!(api.accept_turns() <= 1, "accept loop woke while idle: {} turns", api.accept_turns());
+    let started = Instant::now();
+    drop(api);
+    assert!(started.elapsed() < Duration::from_millis(200), "{:?}", started.elapsed());
 }
