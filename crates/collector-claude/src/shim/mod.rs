@@ -93,6 +93,13 @@ pub(crate) fn failed(reason: &'static str, retryable: bool) -> HarnessError {
     HarnessError::new(ErrorCode::InstallFailed, retryable).with_param("reason", reason)
 }
 
+/// Writes the user's settings file while following a symlinked `settings.json` (dotfiles),
+/// bounded to the Claude profile directory and the user's home.
+pub(crate) fn write_settings(paths: &Paths, bytes: &[u8]) -> std::io::Result<()> {
+    let dir = paths.settings_json.parent().unwrap_or_else(|| std::path::Path::new(""));
+    usage_support::atomic_write_following_links(&paths.settings_json, &[&paths.home, dir], bytes)
+}
+
 pub(crate) fn unreadable() -> HarnessError {
     HarnessError::new(ErrorCode::SettingsUnreadable, false)
 }

@@ -203,3 +203,23 @@ fn an_unusable_config_dir_is_rejected_by_name() {
         (ErrorCode::InvalidInput, "configDir")
     );
 }
+
+#[cfg(unix)]
+#[test]
+fn a_symlinked_settings_file_stays_a_link_through_install_and_uninstall() {
+    use std::os::unix::fs::symlink;
+
+    let env = Env::new();
+    let target = env.home.join("dotfiles").join("settings.json");
+    env.write(&target, settings_foreign());
+    std::fs::create_dir_all(env.config_dir()).unwrap();
+    symlink(&target, env.settings_json()).unwrap();
+
+    install(&env).unwrap();
+    assert!(std::fs::symlink_metadata(env.settings_json()).unwrap().file_type().is_symlink());
+    assert_ne!(std::fs::read(&target).unwrap(), settings_foreign().as_bytes());
+
+    uninstall(&env).unwrap();
+    assert!(std::fs::symlink_metadata(env.settings_json()).unwrap().file_type().is_symlink());
+    assert_eq!(std::fs::read_to_string(&target).unwrap(), settings_foreign());
+}

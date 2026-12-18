@@ -166,6 +166,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Fixed
 
+- Installing or uninstalling the Claude shim through a symlinked `settings.json` (dotfiles) now writes the link target and keeps the symlink, refusing targets outside the Claude config directory and home.
 - The checked switch's thumb was white on the accent, 2.9:1 on the dark theme; it now uses the
   button colours (4.9:1 dark, 5.7:1 light). In Arabic and Urdu the thumb no longer slides out of
   the track.
