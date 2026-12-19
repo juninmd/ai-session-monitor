@@ -31,10 +31,10 @@
 
 ## Evidence on 2026-10-14
 
-- `pnpm verify`: Biome, TypeScript, Vitest, three Node release-verifier tests and production
-  Vite build passed. The latest run passed 1,552 Vitest tests across 62 files plus the three
-  Node tests; see `test-results/draft-review/final-verify.log`.
-- `cargo test --workspace --locked`: 2,069 tests passed, two explicitly ignored live tests.
+- `pnpm verify`: Biome, TypeScript, Vitest, Node release-verifier tests and production Vite
+  build passed (test counts change with every commit; run `pnpm verify` or CI for current
+  numbers); see `test-results/draft-review/final-verify.log`.
+- `cargo test --workspace --locked`: passed at the time, with two explicitly ignored live tests.
 - Workspace Clippy and production Windows Clippy/check passed with warnings denied.
 - Soak verification: all 27 direct Rust dependencies were at least seven days old.
 - Production Edge smoke: six data scenarios in both themes, tool search/selection and 320 px
@@ -59,10 +59,11 @@ Ignored evidence artifacts: `test-results/frontend-verify.log`, `cargo-tests.log
 Draft evidence is under `test-results/draft-review/`, including `browser.json`, `native.json`,
 `native-dialog.png`, the frozen candidate hashes and the review record.
 
-## Latest GitHub preflight
+## GitHub preflight recorded on 2026-10-14
 
-- Read-only checks confirmed `v0.1.0` is the current published stable release and both
-  signing-secret names are configured. No private key value was read.
+- Read-only checks at that time confirmed `v0.1.0` was the published stable release and both
+  signing-secret names were configured. No private key value was read. Check GitHub Releases
+  for the current published version.
 - The latest completed CI run, [38487503838](https://github.com/juninmd/ai-session-monitor/actions/runs/38487503838),
   failed in `powershell_runs_the_chain_when_git_bash_is_not_available`; the prior CI run
   failed in the same test. The fallback returned empty output on both hosted runners.

@@ -3,7 +3,7 @@
 
 use std::fmt;
 use std::io;
-use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4, TcpListener};
+use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4, TcpListener, TcpStream};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::thread::{self, JoinHandle};
@@ -16,8 +16,10 @@ use super::connection::serve;
 
 /// Connections served at once; the rest are closed unanswered until one finishes.
 const MAX_CONNECTIONS: usize = 8;
-/// How often the accept loop looks at the stop flag while nobody connects.
-const ACCEPT_POLL: Duration = Duration::from_millis(50);
+/// Wake-up budget for a stopped listener and the retry backoff after an accept error.
+const WAKE_TIMEOUT: Duration = Duration::from_millis(100);
+const ACCEPT_BACKOFF_INITIAL: Duration = Duration::from_millis(50);
+const ACCEPT_BACKOFF_MAX: Duration = Duration::from_secs(1);
 
 /// What a request is answered from. `None` while the app has nothing to show yet (503).
 pub struct Reading {
@@ -79,6 +81,8 @@ impl From<io::Error> for StartError {
 pub struct LocalApi {
     addr: SocketAddr,
     stop: Arc<AtomicBool>,
+    #[cfg(test)]
+    turns: Arc<AtomicUsize>,
     accept: Option<JoinHandle<()>>,
 }
 
@@ -107,15 +111,20 @@ impl LocalApi {
         // Loopback IPv4 and nothing else. Rust sets no address reuse on Windows, so a second
         // listener cannot share the port there.
         let listener = TcpListener::bind(SocketAddrV4::new(Ipv4Addr::LOCALHOST, port))?;
-        listener.set_nonblocking(true)?;
         let addr = listener.local_addr()?;
         let port = addr.port();
         let stop = Arc::new(AtomicBool::new(false));
+        let turns = Arc::new(AtomicUsize::new(0));
         let accept = thread::Builder::new().name("local-api".to_owned()).spawn({
             let stop = Arc::clone(&stop);
-            move || accept_loop(&listener, port, &provider, limits, &stop)
+            let turns = Arc::clone(&turns);
+            move || accept_loop(&listener, port, &provider, limits, &stop, &turns)
         })?;
-        Ok(Self { addr, stop, accept: Some(accept) })
+        #[cfg(test)]
+        let server = Self { addr, stop, turns, accept: Some(accept) };
+        #[cfg(not(test))]
+        let server = Self { addr, stop, accept: Some(accept) };
+        Ok(server)
     }
 
     /// The port actually bound.
@@ -127,11 +136,19 @@ impl LocalApi {
     pub fn addr(&self) -> SocketAddr {
         self.addr
     }
+
+    /// How many times the accept thread entered `accept` (tests pin the idle loop).
+    #[cfg(test)]
+    pub(super) fn accept_turns(&self) -> usize {
+        self.turns.load(Ordering::Relaxed)
+    }
 }
 
 impl Drop for LocalApi {
     fn drop(&mut self) {
         self.stop.store(true, Ordering::SeqCst);
+        // A short local connection wakes the blocking accept so the thread can see `stop`.
+        let _ = TcpStream::connect_timeout(&self.addr, WAKE_TIMEOUT);
         if let Some(accept) = self.accept.take() {
             let _ = accept.join();
         }
@@ -153,22 +170,31 @@ fn accept_loop(
     provider: &Provider,
     limits: Limits,
     stop: &AtomicBool,
+    turns: &AtomicUsize,
 ) {
     let active = Arc::new(AtomicUsize::new(0));
+    let mut backoff = ACCEPT_BACKOFF_INITIAL;
     while !stop.load(Ordering::SeqCst) {
+        turns.fetch_add(1, Ordering::Relaxed);
         let (stream, peer) = match listener.accept() {
-            Ok(accepted) => accepted,
-            Err(err) if err.kind() == io::ErrorKind::WouldBlock => {
-                thread::sleep(ACCEPT_POLL);
-                continue;
+            Ok(accepted) => {
+                backoff = ACCEPT_BACKOFF_INITIAL;
+                accepted
             }
             Err(err) if err.kind() == io::ErrorKind::Interrupted => continue,
-            // A connection that died in the backlog, or a transient resource error: look again.
+            Err(err) if err.kind() == io::ErrorKind::InvalidInput => break,
             Err(_) => {
-                thread::sleep(ACCEPT_POLL);
+                if stop.load(Ordering::SeqCst) {
+                    break;
+                }
+                thread::sleep(backoff);
+                backoff = (backoff * 2).min(ACCEPT_BACKOFF_MAX);
                 continue;
             }
         };
+        if stop.load(Ordering::SeqCst) {
+            break;
+        }
         if !matches!(peer, SocketAddr::V4(addr) if addr.ip().is_loopback()) {
             continue;
         }
@@ -181,10 +207,7 @@ fn accept_loop(
         // A failed spawn drops the closure, and with it the slot and the stream.
         let _ = thread::Builder::new().name("local-api-conn".to_owned()).spawn(move || {
             let _slot = slot;
-            // Accepted sockets may inherit the listener's non-blocking mode on some platforms.
-            if stream.set_nonblocking(false).is_ok() {
-                serve(stream, port, &provider, limits);
-            }
+            serve(stream, port, &provider, limits);
         });
     }
 }

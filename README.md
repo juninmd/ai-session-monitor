@@ -33,7 +33,7 @@ Nunca mais seja pego de surpresa pelo fim da janela de 5 horas do Claude, pela c
 - 🛡️ **Privacidade Total e Zero Confiança:** Suas chaves ficam guardadas no **Windows Credential Manager**. O app é estritamente **read-only**, não grava em servidores remotos e o webview não tem acesso à internet externa.
 - 📊 **Histórico Local de 35 Dias:** Visualize tendências de consumo diretamente pelo app. Os dados ficam salvos apenas na sua máquina em `history.json` e podem ser desativados a qualquer momento.
 - 🎛️ **Navegação entre Provedores:** Busque uma ferramenta e veja o estado de todas no quadro “Todas as ferramentas”. Ative ou desative fontes nas Configurações.
-- 🔄 **Releases Assinadas:** O pipeline do GitHub gera instaladores com **Minisign** e verifica o manifesto, os bytes baixados e as assinaturas antes da publicação. O aplicativo consulta e instala atualizações assinadas; a prova da primeira publicação com esse fluxo ainda está pendente.
+- 🔄 **Releases Assinadas:** O pipeline do GitHub publica instaladores com **Minisign** e verifica o manifesto, os bytes baixados e as assinaturas antes da publicação. O aplicativo consulta, baixa e instala atualizações assinadas somente após confirmação; o registro de validação está em [docs/ui-updater-progress.md](docs/ui-updater-progress.md).
 - 🔔 **Alertas Inteligentes:** Notificações discretas na bandeja do Windows quando uma sessão atingir níveis de alerta ou esgotamento.
 - 🌍 **10 Idiomas de Interface:** Inglês (padrão), `zh-CN`, `hi`, `es`, `fr`, `ar`, `bn`, `pt-BR`, `ru` e `ur`, com suporte a escrita da direita para a esquerda; o tema visual é uma escolha separada.
 - 🔌 **API Local Opcional:** `GET /v1/limits` em `127.0.0.1:6737`, somente leitura, desligada por padrão, para scripts e barras de status.
@@ -98,7 +98,7 @@ Projetado sob o princípio do **privilégio mínimo**:
 Acesse a página de **[Releases](https://github.com/juninmd/ai-session-monitor/releases)** e baixe a versão mais recente do instalador:
 - `AI.Session.Monitor_<versao>_x64-setup.exe` (Instalador NSIS por usuário, não requer elevação de administrador).
 
-O aplicativo cria o ícone na bandeja do sistema. O fluxo de atualização implementado consulta o GitHub automaticamente a cada 6 horas (configurável), mostra a nova versão e permite baixar e instalar após confirmação. O instalador é verificado por assinatura antes da execução. A primeira publicação com esse fluxo e a prova de upgrade entre versões assinadas ainda estão pendentes; veja [o progresso e as validações](docs/ui-updater-progress.md).
+O aplicativo cria o ícone na bandeja do sistema. O fluxo de atualização consulta o GitHub automaticamente a cada 6 horas (configurável), mostra a nova versão e permite baixar e instalar após confirmação. O instalador é verificado por assinatura antes da execução. O canal de releases assinadas está publicado; o registro histórico de validação e os itens que ainda dependem de teste manual estão em [o progresso e as validações](docs/ui-updater-progress.md).
 
 ---
 
