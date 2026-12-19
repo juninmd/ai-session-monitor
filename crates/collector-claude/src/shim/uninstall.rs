@@ -6,7 +6,7 @@ use usage_model::{Ctx, HarnessError, ShimStatus};
 use super::doc::SettingsDoc;
 use super::install::{Hooks, unchanged_since};
 use super::state::{self, Saved};
-use super::{Current, classify, failed, invalid, status_at, unreadable};
+use super::{Current, classify, failed, invalid, status_at, unreadable, write_settings};
 use crate::paths::Paths;
 
 /// Restores the saved `statusLine` (or removes the key when there was none) and deletes our files.
@@ -41,8 +41,7 @@ pub(crate) fn uninstall_with(
             if !unchanged_since(&paths.settings_json, doc.original()) {
                 return Err(failed("concurrent_modification", true));
             }
-            usage_support::atomic_write(&paths.settings_json, &bytes)
-                .map_err(|_| failed("write_failed", true))?;
+            write_settings(&paths, &bytes).map_err(|_| failed("write_failed", true))?;
         }
     }
     remove_own_files(&paths);

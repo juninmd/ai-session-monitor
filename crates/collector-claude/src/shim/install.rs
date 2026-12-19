@@ -10,7 +10,7 @@ use usage_model::{Ctx, HarnessError, ShimStatus};
 use super::command::{self, Args};
 use super::doc::{MAX_SETTINGS_BYTES, SettingsDoc};
 use super::state::{self, Saved};
-use super::{Current, classify, failed, invalid, status_at, unreadable};
+use super::{Current, classify, failed, invalid, status_at, unreadable, write_settings};
 use crate::paths::Paths;
 
 const MAX_EXE_BYTES: usize = 64 * 1024 * 1024;
@@ -120,8 +120,7 @@ pub(crate) fn install_with(
         return Err(failed("concurrent_modification", true));
     }
     if doc.original() != Some(new_bytes.as_slice()) {
-        usage_support::atomic_write(&paths.settings_json, &new_bytes)
-            .map_err(|_| failed("write_failed", true))?;
+        write_settings(&paths, &new_bytes).map_err(|_| failed("write_failed", true))?;
     }
     Ok(status_at(&paths))
 }
