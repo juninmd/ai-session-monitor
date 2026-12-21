@@ -214,9 +214,12 @@ Workflows em `.github/workflows`:
 
 | Workflow | O que checa |
 |---|---|
+| `central-validate.yml` | Validação central de PR via `juninmd/base-actions` (`reusable-validate`) |
 | `ci.yml` | `web`: `pnpm verify` (Ubuntu). `desktop`: build do frontend, `cargo fmt`, `clippy -D warnings`, `cargo test --workspace` e `pnpm tauri build --no-bundle` (Windows). `audit`: RustSec, `cargo-deny` e `pnpm audit --audit-level high` |
-| `security.yml` | Varredura de segurança via `juninmd/base-actions` (manual, push na `master` e semanal) |
-| `release.yml` | Planeja e publica releases assinadas (a cada 6 h e a cada push na `master`) |
+| `security.yml` | Varredura de segurança via `juninmd/base-actions` (manual e push na `master`) |
+| `sast.yml` | SAST via `juninmd/base-actions` (`reusable-sast`, manual e push na `master`) |
+| `comments-scan.yml` | Varredura de segredos em issues, PRs, reviews e comentários via `juninmd/base-actions` (`reusable-comments-scan`) |
+| `release.yml` | Planeja e publica releases assinadas (push na `master` e dispatch manual) |
 | `release-commit.yml` | Reutilizado pelo `release.yml`: verifica o commit (`pnpm verify` e gates Rust) e publica o instalador |
 
 ---
