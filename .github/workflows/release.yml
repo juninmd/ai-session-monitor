@@ -3,8 +3,6 @@ name: Release
 on:
   push:
     branches: [master]
-  schedule:
-    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,6 +15,7 @@ concurrency:
 jobs:
   plan:
     runs-on: windows-latest
+    timeout-minutes: 15
     outputs:
       candidate: ${{ steps.releases.outputs.candidate }}
       more: ${{ steps.releases.outputs.more }}
@@ -54,6 +53,7 @@ jobs:
     needs: [plan, publish]
     if: needs.plan.outputs.more == 'true'
     runs-on: windows-latest
+    timeout-minutes: 10
     permissions:
       actions: write
     steps:

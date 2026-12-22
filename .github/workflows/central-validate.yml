@@ -6,6 +6,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: central-validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     uses: juninmd/base-actions/.github/workflows/reusable-validate.yml@main
