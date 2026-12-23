@@ -49,6 +49,40 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> io::Result<()> {
     Ok(())
 }
 
+/// Like [`atomic_write`], but when `path` is a symlink the write lands in the link's target
+/// instead of replacing the link. `allowed_roots` bounds that target: a link pointing outside
+/// the directories the caller owns (or to a missing/non-file target) fails instead of writing.
+pub fn atomic_write_following_links(
+    path: &Path,
+    allowed_roots: &[&Path],
+    bytes: &[u8],
+) -> io::Result<()> {
+    match fs::symlink_metadata(path) {
+        Ok(meta) if meta.file_type().is_symlink() => {
+            let target = fs::canonicalize(path)?;
+            if !target.is_file() {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidInput,
+                    "symlink target is not a regular file",
+                ));
+            }
+            let allowed = allowed_roots.iter().any(|root| {
+                fs::canonicalize(root).ok().is_some_and(|root| target.starts_with(root))
+            });
+            if !allowed {
+                return Err(io::Error::new(
+                    io::ErrorKind::PermissionDenied,
+                    "symlink target is outside the allowed directories",
+                ));
+            }
+            atomic_write(&target, bytes)
+        }
+        Ok(_) => atomic_write(path, bytes),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => atomic_write(path, bytes),
+        Err(error) => Err(error),
+    }
+}
+
 /// Removes the temp file unless the rename consumed it, including when a panic unwinds past it.
 struct TempGuard {
     path: PathBuf,

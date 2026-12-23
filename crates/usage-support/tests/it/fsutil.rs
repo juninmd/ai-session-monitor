@@ -299,3 +299,70 @@ fn read_json_capped_checks_the_size_before_parsing() {
     assert_eq!(read_json_capped::<Config>(&path, 100).unwrap_err().kind(), ErrorKind::FileTooLarge);
     assert!(read_json_capped::<Config>(&path, 4096).is_ok());
 }
+
+#[cfg(unix)]
+mod symlinks {
+    use std::os::unix::fs::symlink;
+
+    use usage_support::atomic_write_following_links;
+
+    use super::*;
+
+    #[test]
+    fn writing_through_a_symlink_keeps_the_link_and_updates_the_target() {
+        let root = tempfile::tempdir().unwrap();
+        let home = root.path().join("home");
+        let dir = home.join(".claude");
+        fs::create_dir_all(&dir).unwrap();
+        let target = home.join("dotfiles").join("settings.json");
+        fs::create_dir_all(target.parent().unwrap()).unwrap();
+        fs::write(&target, b"old").unwrap();
+        let link = dir.join("settings.json");
+        symlink("../dotfiles/settings.json", &link).unwrap();
+
+        atomic_write_following_links(&link, &[&home, &dir], b"new").unwrap();
+
+        assert!(fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
+        assert_eq!(fs::read(&target).unwrap(), b"new");
+        assert_eq!(entries(&dir), ["settings.json"]);
+        assert_eq!(entries(target.parent().unwrap()), ["settings.json"]);
+    }
+
+    #[test]
+    fn a_missing_or_regular_path_still_writes_directly() {
+        let root = tempfile::tempdir().unwrap();
+        let regular = root.path().join("settings.json");
+        atomic_write_following_links(&regular, &[root.path()], b"one").unwrap();
+        atomic_write_following_links(&regular, &[root.path()], b"two").unwrap();
+        assert_eq!(fs::read(&regular).unwrap(), b"two");
+        let fresh = root.path().join("new.json");
+        atomic_write_following_links(&fresh, &[root.path()], b"three").unwrap();
+        assert_eq!(fs::read(&fresh).unwrap(), b"three");
+    }
+
+    #[test]
+    fn a_broken_or_escaping_symlink_fails_without_leaving_files() {
+        let root = tempfile::tempdir().unwrap();
+        let home = root.path().join("home");
+        let dir = home.join(".claude");
+        fs::create_dir_all(&dir).unwrap();
+        let broken = dir.join("settings.json");
+        symlink("missing.json", &broken).unwrap();
+        assert_eq!(
+            atomic_write_following_links(&broken, &[&home, &dir], b"x").unwrap_err().kind(),
+            ErrorKind::NotFound
+        );
+        assert_eq!(entries(&dir), ["settings.json"]);
+        fs::remove_file(&broken).unwrap();
+
+        let outside = root.path().join("outside.json");
+        fs::write(&outside, b"old").unwrap();
+        symlink(&outside, &broken).unwrap();
+        assert_eq!(
+            atomic_write_following_links(&broken, &[&home, &dir], b"x").unwrap_err().kind(),
+            ErrorKind::PermissionDenied
+        );
+        assert_eq!(fs::read(&outside).unwrap(), b"old");
+        assert_eq!(entries(&dir), ["settings.json"]);
+    }
+}
