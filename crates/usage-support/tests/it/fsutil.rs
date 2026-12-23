@@ -9,9 +9,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use serde::Deserialize;
-use usage_support::{
-    atomic_write, atomic_write_following_links, neutral_dir, read_capped, read_json_capped,
-};
+use usage_support::{atomic_write, neutral_dir, read_capped, read_json_capped};
 
 #[test]
 fn the_cli_cwd_lives_under_the_app_data_dir_and_is_reused() {
@@ -305,6 +303,8 @@ fn read_json_capped_checks_the_size_before_parsing() {
 #[cfg(unix)]
 mod symlinks {
     use std::os::unix::fs::symlink;
+
+    use usage_support::atomic_write_following_links;
 
     use super::*;
 
