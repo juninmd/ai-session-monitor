@@ -54,6 +54,7 @@ UPDATE_GOLDEN=1 cargo test -p usage-model --test golden   # regenerate contract/
 node scripts/soak.mjs npm react,vite [days]               # comma-separated; newest version at least [days] old (default 1)
 node scripts/soak.mjs crates tauri,keyring [days]          # same, for crates
 node scripts/bench-boot.mjs before=<old dist> after=dist   # boot benchmark of built bundles (needs Playwright + Chromium on the machine)
+node scripts/screenshots.mjs [url]   # retake the README pictures from a running `pnpm dev` (same needs); run it after a visible UI change
 ```
 
 CI gates (`.github/workflows`): `ci.yml` runs `web` (`pnpm verify`), `desktop` (Windows: `pnpm build`,
