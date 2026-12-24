@@ -304,7 +304,8 @@ ready-made localized text and carry no path, key or raw error.
 - Usage threshold: a fresh, non-expired window with a known `usedPct` reaches a value in
   `general.alertThresholds` (1..99, at most 4, sorted and unique after `normalize`). One toast per
   crossing per window and reset epoch (state keyed by harness, window id and `resetsAt`, so a
-  reset re-arms it); a jump over several thresholds tells only the highest; unknown, stale and
+  reset re-arms it; a `resetsAt` re-stated up to two minutes apart is the same epoch, here and in
+  every other alert); a jump over several thresholds tells only the highest; unknown, stale and
   expired readings never alert. The state lives in memory like the other notification state, so
   the first reading of a window after a start (or a switch-on) only sets the baseline and a
   restart never repeats a toast. A window with no `resetsAt` alerts once per level per run.

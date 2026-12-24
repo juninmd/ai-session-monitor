@@ -6,9 +6,15 @@ use usage_model::status::available_pct;
 use usage_model::{HarnessId, HarnessView, Settings, Snapshot, UsageWindow, ViewState};
 
 use super::{Notification, NotificationKind, text};
+use crate::epoch::same_reset;
 
 /// Harness, window id and the reset moment: one reset of one window is told at most once.
 pub(crate) type ResetKey = (HarnessId, String, i64);
+
+/// Whether two keys name one reset of one window, however a source rounded the moment.
+pub(crate) fn same_key(a: &ResetKey, b: &ResetKey) -> bool {
+    a.0 == b.0 && a.1 == b.1 && same_reset(a.2, b.2)
+}
 
 /// The windows `shown` displayed as out with their reset still ahead of it, with that reset.
 fn waiting(shown: &Snapshot) -> impl Iterator<Item = (HarnessId, &UsageWindow, i64)> {
@@ -31,9 +37,11 @@ fn is_out(window: &UsageWindow) -> bool {
 /// Whether `views` still describe that window as out with that reset: nothing newer replaced it.
 fn still_out(views: &[HarnessView], harness: HarnessId, window_id: &str, at: i64) -> bool {
     let ready = views.iter().filter(|view| view.id == harness && view.state == ViewState::Ready);
-    ready
-        .flat_map(|view| &view.windows)
-        .any(|window| window.id == window_id && window.resets_at == Some(at) && is_out(window))
+    ready.flat_map(|view| &view.windows).any(|window| {
+        window.id == window_id
+            && window.resets_at.is_some_and(|reset| same_reset(reset, at))
+            && is_out(window)
+    })
 }
 
 /// Resets due at `now_secs` for windows `before` showed out, in `before`'s order, and that `now`

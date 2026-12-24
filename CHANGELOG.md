@@ -166,6 +166,9 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Fixed
 
+- A usage, pace or "available again" notification came back at every poll when the source re-stated
+  the same reset a second apart (`22:59:59.861Z`, then `23:00:00Z`); each is now shown once per
+  window, and its event hooks run once.
 - Installing or uninstalling the Claude shim through a symlinked `settings.json` (dotfiles) now writes the link target and keeps the symlink, refusing targets outside the Claude config directory and home.
 - The checked switch's thumb was white on the accent, 2.9:1 on the dark theme; it now uses the
   button colours (4.9:1 dark, 5.7:1 light). In Arabic and Urdu the thumb no longer slides out of

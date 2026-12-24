@@ -2,19 +2,21 @@
 //! before it renews. Like the threshold alerts, the told state lives in memory and a window seen
 //! for the first time only sets the baseline, so a restart never repeats a toast.
 
-use std::collections::HashSet;
+use std::collections::HashMap;
 
 use usage_model::status::{is_expired, pace_of};
 use usage_model::{HarnessId, Pace, Settings, Snapshot, ViewState};
 
 use super::{Notification, text};
+use crate::epoch::same_epoch;
 
-/// Harness, window id and reset moment: a reset gives the window a new key, which re-arms it.
-type Key = (HarnessId, String, Option<i64>);
+type Key = (HarnessId, String);
 
 #[derive(Default)]
 pub(crate) struct PaceState {
-    told: HashSet<Key>,
+    /// The reset of the pass each window was told about, as last stated. A provider may re-state it
+    /// a few seconds apart; a reading of another pass re-arms the window.
+    told: HashMap<Key, Option<i64>>,
 }
 
 impl PaceState {
@@ -37,9 +39,11 @@ impl PaceState {
             let before = before.filter(|b| b.state == ViewState::Ready);
             for window in view.windows.iter().filter(|w| !is_expired(w, now_secs)) {
                 let Pace::Risk { early_min, .. } = pace_of(window, now_secs) else { continue };
-                let key = (view.id, window.id.clone(), window.resets_at);
+                let key = (view.id, window.id.clone());
                 let known = before.is_some_and(|b| b.windows.iter().any(|w| w.id == window.id));
-                if self.told.insert(key) && known {
+                let last = self.told.insert(key, window.resets_at);
+                let repeated = last.is_some_and(|at| same_epoch(at, window.resets_at));
+                if known && !repeated {
                     planned.push(text::pace_risk(
                         settings.general.language,
                         view.id,
@@ -49,15 +53,15 @@ impl PaceState {
                 }
             }
         }
-        self.told.retain(|key| shown(next, key));
+        self.told.retain(|key, resets_at| shown(next, key, *resets_at));
         planned
     }
 }
 
-/// Whether `snapshot` still has that window epoch, so its state is still needed.
-fn shown(snapshot: &Snapshot, key: &Key) -> bool {
+/// Whether `snapshot` still has that pass of the window, so its state is still needed.
+fn shown(snapshot: &Snapshot, key: &Key, resets_at: Option<i64>) -> bool {
     let ready = snapshot.views.iter().filter(|v| v.id == key.0 && v.state == ViewState::Ready);
-    ready.flat_map(|v| &v.windows).any(|w| w.id == key.1 && w.resets_at == key.2)
+    ready.flat_map(|v| &v.windows).any(|w| w.id == key.1 && same_epoch(w.resets_at, resets_at))
 }
 
 #[cfg(test)]

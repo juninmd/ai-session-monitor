@@ -52,6 +52,16 @@ fn a_window_that_starts_projecting_past_its_renewal_fires_once_per_epoch() {
 }
 
 #[test]
+fn a_reset_restated_a_second_apart_does_not_repeat_the_toast() {
+    let mut state = PaceState::default();
+    let risky = ready(80.0, EPOCH_A);
+    assert_eq!(state.plan(Some(&ready(20.0, EPOCH_A)), &risky, &on(), NOW).len(), 1);
+    let restated = ready(81.0, EPOCH_A - 1);
+    assert!(state.plan(Some(&risky), &restated, &on(), NOW).is_empty());
+    assert!(state.plan(Some(&restated), &ready(82.0, EPOCH_A), &on(), NOW).is_empty());
+}
+
+#[test]
 fn a_new_reset_epoch_arms_the_window_again() {
     let mut state = PaceState::default();
     let calm = ready(20.0, EPOCH_A);

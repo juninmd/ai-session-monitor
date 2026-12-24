@@ -26,6 +26,7 @@ pub mod secrets;
 pub mod service;
 pub mod update;
 
+mod epoch;
 mod history;
 mod hooks;
 mod hub;

@@ -11,7 +11,7 @@ mod quiet;
 mod text;
 mod threshold;
 
-pub(crate) use lapsed::{ResetKey, key_of, lapsed_resets, next_lapse, still_waiting};
+pub(crate) use lapsed::{ResetKey, key_of, lapsed_resets, next_lapse, same_key, still_waiting};
 pub(crate) use pace::PaceState;
 pub(crate) use quiet::is_quiet;
 pub(crate) use text::settings_recovered;

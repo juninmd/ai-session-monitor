@@ -2,8 +2,6 @@
 //! most one per `EMIT_MIN_GAP`, with a trailing emit so the last change is never lost. Also the
 //! one place that tells a reset the clock announced, so a reading confirming it stays quiet.
 
-use std::collections::HashSet;
-
 use tokio::time::Instant;
 use usage_model::{HarnessView, Settings, Snapshot};
 
@@ -18,7 +16,7 @@ pub(crate) struct Publisher {
     /// When a change held back by the rate limit becomes due.
     flush_at: Option<Instant>,
     /// Resets announced by the clock, kept while the window is still shown out with that reset.
-    told: HashSet<ResetKey>,
+    told: Vec<ResetKey>,
     thresholds: ThresholdState,
     pace: PaceState,
 }
@@ -61,7 +59,11 @@ impl Publisher {
         due.into_iter()
             .filter_map(|(key, note)| {
                 let at = key.2;
-                self.told.insert(key).then_some((at, note))
+                let known = self.told.iter().any(|told| notify::same_key(told, &key));
+                (!known).then(|| {
+                    self.told.push(key);
+                    (at, note)
+                })
             })
             .collect()
     }
@@ -114,11 +116,14 @@ fn announce<'a>(shared: &Shared, notes: impl IntoIterator<Item = (i64, &'a Notif
 
 /// Drops a reset notice for a window whose reset the clock already announced; that mark is spent.
 fn without_told(
-    told: &mut HashSet<ResetKey>,
+    told: &mut Vec<ResetKey>,
     previous: &Snapshot,
     notes: Vec<Notification>,
 ) -> Vec<Notification> {
-    let mut spent =
-        |note: &Notification| notify::key_of(previous, note).is_some_and(|key| told.remove(&key));
+    let mut spent = |note: &Notification| {
+        let Some(key) = notify::key_of(previous, note) else { return false };
+        let at = told.iter().position(|known| notify::same_key(known, &key));
+        at.map(|index| told.swap_remove(index)).is_some()
+    };
     notes.into_iter().filter(|note| !spent(note)).collect()
 }
