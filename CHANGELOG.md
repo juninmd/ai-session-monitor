@@ -174,6 +174,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
   jumped and shrank in steps: the shell now builds the window after the service exists, parks it at
   the notification corner and shows it only when the UI reports its content height, with no opaque
   backdrop left to flash white before the page paints.
+- A Claude Code terminal left idle for hours no longer removes the 5-hour limit and rolls the week
+  back when it redraws its status line: the shim skips a payload that only repeats an older reading.
 - Screen readers announce a failed read, a stale-data notice and the update banner when they appear,
   and the command palette keeps a visible focus cue on its search field.
 - The provider and settings drawers are announced as modal and keep Tab inside them, so keyboard

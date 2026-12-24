@@ -14,7 +14,8 @@
 //! ALWAYS exits 0 and never prints a diagnostic: anything it wrote to stdout or stderr could end up
 //! in the user's status line, and a failure here must cost the app a data point, not the user a
 //! working terminal. The file is skipped when nothing changed in the last 5 s, and real limits are
-//! kept through payloads that carry none (every session starts with one).
+//! kept through payloads that carry none (every session starts with one) or that only repeat an idle
+//! session's older reading.
 //!
 //! On Windows it is a GUI-subsystem binary: a console exe started by a window-less Claude Code host
 //! (VS Code, the desktop app) flashes a console at every refresh. Redirected standard handles that
@@ -26,6 +27,7 @@ mod atomic;
 mod capture;
 mod chain;
 mod collect;
+mod older;
 mod shell;
 mod store;
 
