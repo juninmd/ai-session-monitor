@@ -13,6 +13,7 @@ use serde_json::Value;
 
 use crate::atomic::write_atomic;
 use crate::capture::Extract;
+use crate::older::predates;
 
 /// Same bound the app applies when it reads the file.
 const MAX_FILE_BYTES: u64 = 64 * 1024;
@@ -72,6 +73,9 @@ pub fn decide(extract: &Extract, existing: Option<&Existing>, now: i64) -> Actio
         Extract::Invalid => Action::Skip,
         Extract::Present(limits) => match existing {
             Some(known) if known.rate_limits.as_ref() == Some(limits) && fresh(known) => {
+                Action::Skip
+            }
+            Some(known) if known.rate_limits.as_ref().is_some_and(|r| predates(limits, r, now)) => {
                 Action::Skip
             }
             _ => Action::Write(Some(limits.clone())),

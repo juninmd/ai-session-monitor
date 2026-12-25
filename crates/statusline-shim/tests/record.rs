@@ -60,6 +60,31 @@ fn real_limits_survive_the_next_payload_that_has_none() {
 }
 
 #[test]
+fn an_idle_session_redrawing_does_not_remove_the_open_five_hour_window() {
+    let harness = Harness::new();
+    let (five, week) = (now() + 2 * 3600, now() + 3 * 86_400);
+    let active = json!({ "rate_limits": {
+        "five_hour": { "used_percentage": 30, "resets_at": five },
+        "seven_day": { "used_percentage": 62, "resets_at": week },
+    }});
+    harness.run(active.to_string().as_bytes());
+    let before = harness.read_out().unwrap();
+
+    // The other terminal last heard from the API yesterday: Claude Code already left its ended
+    // 5-hour window out, and its week is the one of back then.
+    let idle = json!({ "rate_limits": {
+        "seven_day": { "used_percentage": 40, "resets_at": week },
+    }});
+    harness.run(idle.to_string().as_bytes());
+    assert_eq!(harness.read_out().unwrap(), before, "the newer reading stays");
+
+    let mut fresh = active;
+    fresh["rate_limits"]["five_hour"]["used_percentage"] = json!(31);
+    harness.run(fresh.to_string().as_bytes());
+    assert_eq!(harness.read_out().unwrap()["rateLimits"], fresh["rate_limits"]);
+}
+
+#[test]
 fn invalid_json_writes_nothing_and_still_exits_zero() {
     let harness = Harness::new();
     for garbage in
