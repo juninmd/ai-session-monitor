@@ -3,13 +3,13 @@
 use serde::{Deserialize, Serialize};
 use usage_model::{HarnessId, UsageWindow};
 
+use crate::epoch::same_reset;
+
 pub(super) const VERSION: u32 = 1;
 /// Samples closer than this and equal in value add nothing a line chart can show.
 pub(super) const SAMPLE_GAP_SECS: i64 = 10 * 60;
 pub(super) const RETENTION_SECS: i64 = 35 * 24 * 3600;
 pub(super) const MAX_POINTS: usize = 20_000;
-/// Providers re-state a reset a few seconds apart between reads; windows are far longer than this.
-const EPOCH_TOLERANCE_SECS: i64 = 120;
 /// A window id comes from a collector; the store only keeps short, plain ones.
 const MAX_ID_CHARS: usize = 64;
 
@@ -78,7 +78,7 @@ impl Ledger {
         let found = self.series.iter_mut().rev().find(|series| {
             series.harness == harness
                 && series.window == id
-                && (series.resets_at - resets_at).abs() <= EPOCH_TOLERANCE_SECS
+                && same_reset(series.resets_at, resets_at)
         });
         let Some(series) = found else {
             self.series.push(Series {

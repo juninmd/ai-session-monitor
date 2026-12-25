@@ -245,7 +245,8 @@ fn a_regular_reset_notification_maps_back_to_the_reset_it_confirms() {
 fn a_key_is_kept_only_while_its_window_is_still_shown_out_with_that_reset() {
     let now = shown(vec![ready(vec![out("five_hour", RESET)])]);
     assert!(still_waiting(&now, &key("five_hour", RESET)));
-    assert!(!still_waiting(&now, &key("five_hour", RESET + 1)), "a later reset is another event");
+    assert!(still_waiting(&now, &key("five_hour", RESET + 1)), "the same reset, restated");
+    assert!(!still_waiting(&now, &key("five_hour", RESET + 3600)), "a later one is another event");
     assert!(!still_waiting(&now, &key("weekly", RESET)), "window gone");
     assert!(
         !still_waiting(&now, &(HarnessId::Codex, "five_hour".to_owned(), RESET)),

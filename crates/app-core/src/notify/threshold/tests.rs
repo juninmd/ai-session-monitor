@@ -81,6 +81,22 @@ fn a_reset_re_arms_the_window() {
 }
 
 #[test]
+fn a_reset_restated_a_second_apart_does_not_repeat_the_toast() {
+    let mut state = ThresholdState::default();
+    let first = run(&mut state, &ready(70.0, EPOCH_A), &ready(81.0, EPOCH_A));
+    assert_eq!(first.len(), 1);
+    // `22:59:59.861Z` on one read and `23:00:00Z` on the next: the same pass of the window.
+    let mut before = ready(81.0, EPOCH_A);
+    for (used, resets_at) in [(82.0, EPOCH_A - 1), (83.0, EPOCH_A), (84.0, EPOCH_A - 1)] {
+        let next = ready(used, resets_at);
+        assert!(run(&mut state, &before, &next).is_empty(), "{used} % told again");
+        before = next;
+    }
+    let up = run(&mut state, &before, &ready(95.0, EPOCH_A));
+    assert_eq!(levels(&up), ["Claude Code: 95% do limite usado"], "a real crossing still fires");
+}
+
+#[test]
 fn a_dip_within_the_same_epoch_does_not_repeat_the_toast() {
     let mut state = ThresholdState::default();
     run(&mut state, &ready(70.0, EPOCH_A), &ready(82.0, EPOCH_A));

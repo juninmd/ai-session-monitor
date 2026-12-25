@@ -26,6 +26,7 @@ mod live_settings;
 mod notifications;
 mod recovery;
 mod refresh;
+mod restated_reset;
 mod save_failure;
 mod secret_flow;
 mod sections;
