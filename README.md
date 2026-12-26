@@ -1,18 +1,21 @@
-# 🚀 AI Session Monitor
-
 <div align="center">
 
-[![Windows 10 | 11](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/juninmd/ai-session-monitor)
-[![Tauri 2](https://img.shields.io/badge/Tauri-v2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white)](https://v2.tauri.app/)
-[![Rust 2024](https://img.shields.io/badge/Rust-2024%20(1.97.1)-DEA584?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![CI](https://github.com/juninmd/ai-session-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/juninmd/ai-session-monitor/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
-[![Auto Updates](https://img.shields.io/badge/Updates-Minisign%20Signed-informational?style=for-the-badge&logo=github)](https://github.com/juninmd/ai-session-monitor/releases)
+# AI Session Monitor
 
-**Monitore a cota restante, o tempo de reset e o ritmo de consumo das suas sessões de IA direto da bandeja do Windows.**
+**Quanto ainda dá para usar das suas ferramentas de IA, na bandeja do Windows.**<br/>
+16 provedores num painel só: cota que resta, tempo até reiniciar e se ela dura até lá no ritmo de agora.
 
-[Recursos](#-principais-recursos) • [Tela](#-tela) • [Provedores Suportados](#-provedores-suportados) • [Segurança](#-privacidade-e-segurança) • [Instalação](#-instalação-e-download) • [Uso](#-uso) • [Desenvolvimento](#-desenvolvimento-e-build) • [Testes e CI](#-testes-lint-e-gates-de-ci) • [Arquitetura](#-arquitetura)
+[![Release](https://img.shields.io/github/v/release/juninmd/ai-session-monitor?style=for-the-badge&color=4ade80&labelColor=0b0f16)](https://github.com/juninmd/ai-session-monitor/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/juninmd/ai-session-monitor/ci.yml?branch=master&style=for-the-badge&label=ci&labelColor=0b0f16)](https://github.com/juninmd/ai-session-monitor/actions/workflows/ci.yml)
+[![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white&labelColor=0b0f16)](#-instalação-e-download)
+[![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white&labelColor=0b0f16)](https://v2.tauri.app/)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-4ade80?style=for-the-badge&labelColor=0b0f16)](LICENSE)
+
+[Telas](#-telas) • [Recursos](#-principais-recursos) • [Provedores](#-provedores-suportados) • [Segurança](#-privacidade-e-segurança) • [Instalação](#-instalação-e-download) • [Uso](#-uso) • [Desenvolvimento](#-desenvolvimento-e-build) • [Arquitetura](#-arquitetura)
+
+<img src=".github/assets/screenshots/home.png" alt="Painel com as 16 ferramentas em cards, ordenadas por urgência: z.ai com 19% e Codex com 18% no topo" width="32%" />
+<img src=".github/assets/screenshots/detail.png" alt="Detalhe do Claude Code: sessão de 5 horas com 52% e semana com 69% disponíveis, com o ritmo e a linha do tempo até reiniciar" width="32%" />
+<img src=".github/assets/screenshots/home-light.png" alt="O mesmo painel no tema Claro" width="32%" />
 
 </div>
 
@@ -20,9 +23,24 @@
 
 ## 💡 O que é o AI Session Monitor?
 
-O **AI Session Monitor** é um aplicativo nativo e ultraleve para a área de notificação (bandeja do sistema) do Windows. Desenvolvido com **Tauri 2, Rust e React 19**, ele consolida em um único painel elegante o status das suas sessões de codificação e créditos em **16 ferramentas e provedores de IA**. É para quem programa com assistentes de IA e quer saber, de relance, quanto ainda dá para usar antes de a cota acabar.
+O **AI Session Monitor** é um aplicativo nativo e ultraleve para a área de notificação (bandeja do sistema) do Windows. Desenvolvido com **Tauri 2, Rust e React 19**, ele consolida em um único painel o status das suas sessões de codificação e créditos em **16 ferramentas e provedores de IA**. É para quem programa com assistentes de IA e quer saber, de relance, quanto ainda dá para usar antes de a cota acabar.
 
 Nunca mais seja pego de surpresa pelo fim da janela de 5 horas do Claude, pela cota semanal do Codex ou pelo saldo zerado de uma API no meio de uma tarefa complexa.
+
+---
+
+## 📸 Telas
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src=".github/assets/screenshots/list.png" alt="Os mesmos provedores em lista, um por linha" /><br /><sub><b>Em lista</b>: cards ou lista, a escolha fica guardada.</sub></td>
+    <td width="25%" align="center"><img src=".github/assets/screenshots/history.png" alt="Gráfico do uso na janela de 5 horas do Codex: 78% usado, com a projeção chegando a 100% em 58 minutos e os ciclos anteriores ao fundo" /><br /><sub><b>Histórico</b>: o ciclo atual contra os anteriores e a hora em que a cota acaba.</sub></td>
+    <td width="25%" align="center"><img src=".github/assets/screenshots/palette.png" alt="Paleta de comandos aberta, com um provedor por linha e a previsão de cada um" /><br /><sub><b>Paleta</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>): ir para um provedor, atualizar, copiar o resumo.</sub></td>
+    <td width="25%" align="center"><img src=".github/assets/screenshots/settings.png" alt="Configurações de monitoramento: idioma, intervalo, API local, ícone da bandeja" /><br /><sub><b>Configurações</b>: idioma, intervalo, alertas, API local e privacidade de tela.</sub></td>
+  </tr>
+</table>
+
+Capturas da interface real no navegador com o backend mock (`?mock=demo`): os números são fabricados e nenhuma conta foi lida. Para refazê-las depois de mudar a interface, veja `scripts/screenshots.mjs` em [Comandos rápidos](#comandos-rápidos).
 
 ---
 
@@ -32,20 +50,12 @@ Nunca mais seja pego de surpresa pelo fim da janela de 5 horas do Claude, pela c
 - ⚡ **Estimativa de Ritmo de Consumo:** Sabe em quanto tempo sua cota vai acabar se continuar codando no ritmo atual.
 - 🛡️ **Privacidade Total e Zero Confiança:** Suas chaves ficam guardadas no **Windows Credential Manager**. O app é estritamente **read-only**, não grava em servidores remotos e o webview não tem acesso à internet externa.
 - 📊 **Histórico Local de 35 Dias:** Visualize tendências de consumo diretamente pelo app. Os dados ficam salvos apenas na sua máquina em `history.json` e podem ser desativados a qualquer momento.
-- 🎛️ **Navegação entre Provedores:** Busque uma ferramenta e veja o estado de todas no quadro “Todas as ferramentas”. Ative ou desative fontes nas Configurações.
+- 🎛️ **Por Urgência:** O que está acabando vem primeiro, com filtro por situação, cards ou lista, e `Ctrl+K` para ir direto a um provedor. Ative ou desative fontes nas Configurações.
 - 🔄 **Releases Assinadas:** O pipeline do GitHub publica instaladores com **Minisign** e verifica o manifesto, os bytes baixados e as assinaturas antes da publicação. O aplicativo consulta, baixa e instala atualizações assinadas somente após confirmação; o registro de validação está em [docs/ui-updater-progress.md](docs/ui-updater-progress.md).
 - 🔔 **Alertas Inteligentes:** Notificações discretas na bandeja do Windows quando uma sessão atingir níveis de alerta ou esgotamento.
 - 🌍 **10 Idiomas de Interface:** Inglês (padrão), `zh-CN`, `hi`, `es`, `fr`, `ar`, `bn`, `pt-BR`, `ru` e `ur`, com suporte a escrita da direita para a esquerda; o tema visual é uma escolha separada.
 - 🔌 **API Local Opcional:** `GET /v1/limits` em `127.0.0.1:6737`, somente leitura, desligada por padrão, para scripts e barras de status.
 - 🙈 **Ocultar da Captura de Tela:** Opção que protege o conteúdo das janelas contra gravação e prints (`general.hideFromCapture`).
-
----
-
-## 🖼️ Tela
-
-![Painel do AI Session Monitor no backend mock, cenário demo](docs/screenshot.png)
-
-Captura do painel rodando no navegador com o backend mock (`pnpm dev`, cenário `?mock=demo`): os dados são fabricados e o idioma é o padrão (inglês). Nenhuma conta real foi lida.
 
 ---
 
@@ -119,7 +129,6 @@ Abra `http://127.0.0.1:1420/?mock=critical` para ver sessões em esgotamento imi
 
 ```sh
 pnpm lint
-# Checked 481 files in 1462ms. No fixes applied.
 ```
 
 **3. Ler os limites pela API local** (precisa ligar "API local" nas Configurações; saída não verificada, formato em [`docs/ipc.md`](docs/ipc.md)):
@@ -135,7 +144,7 @@ curl -fsS http://127.0.0.1:6737/v1/limits
 
 ---
 
-## 🛠️ Desenvolvimento e Build
+## 🔧 Desenvolvimento e Build
 
 ### Pré-requisitos
 - [Node.js](https://nodejs.org/) `22.22.2+`, `24.15+` ou `>=26.0.0`
@@ -159,6 +168,9 @@ pnpm verify
 
 # Testes automatizados do workspace Rust
 cargo test --workspace
+
+# Refaz as capturas do README com o pnpm dev ligado (precisa do Playwright com Chromium na máquina)
+node scripts/screenshots.mjs
 ```
 
 ### Cenários do Mock Backend
@@ -215,7 +227,7 @@ Workflows em `.github/workflows`:
 | Workflow | O que checa |
 |---|---|
 | `central-validate.yml` | Validação central de PR via `juninmd/base-actions` (`reusable-validate`) |
-| `ci.yml` | `web`: `pnpm verify` (Ubuntu). `desktop`: build do frontend, `cargo fmt`, `clippy -D warnings`, `cargo test --workspace` e `pnpm tauri build --no-bundle` (Windows). `audit`: RustSec, `cargo-deny` e `pnpm audit --audit-level high` |
+| `ci.yml` | `web`: `pnpm verify` (Ubuntu). `desktop`: build do frontend, `cargo fmt`, `clippy -D warnings` e `cargo test --workspace` (Windows). `desktop-release`: `pnpm tauri build --no-bundle` (Windows). `audit`: RustSec, `cargo-deny` e `pnpm audit --audit-level high` |
 | `security.yml` | Varredura de segurança via `juninmd/base-actions` (manual e push na `master`) |
 | `sast.yml` | SAST via `juninmd/base-actions` (`reusable-sast`, manual e push na `master`) |
 | `comments-scan.yml` | Varredura de segredos em issues, PRs, reviews e comentários via `juninmd/base-actions` (`reusable-comments-scan`) |
@@ -224,7 +236,7 @@ Workflows em `.github/workflows`:
 
 ---
 
-## 🏛️ Arquitetura
+## 🧱 Arquitetura
 
 O projeto é organizado como um workspace modular garantindo separação rígida de responsabilidades:
 
