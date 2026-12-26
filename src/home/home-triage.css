@@ -80,6 +80,7 @@
   flex-direction: column;
   gap: 0.3rem;
   min-inline-size: 0;
+  container: tile / inline-size;
   padding: 0.5rem 0.6rem;
   border: 1px solid var(--line);
   border-radius: var(--r-card);

@@ -56,6 +56,22 @@
   block-size: 0.6rem;
 }
 
+/* Two cards per row leave the text line about 9.5rem: with the icon in, the name of the window was
+   the part that gave way ("Sem…"). The outlined pill still sets the time apart, so the icon goes. */
+@container tile (max-width: 12rem) {
+  .nx-q-text {
+    gap: 0.3rem;
+  }
+
+  .nx-q-text > .nx-badge {
+    padding-inline: 0.35rem;
+  }
+
+  .nx-q-text > .nx-badge > svg {
+    display: none;
+  }
+}
+
 /* Under three hours: the news a person came for, so it takes the accent. */
 .nx-badge[data-soon] {
   border-color: color-mix(in oklab, var(--accent) 55%, transparent);
